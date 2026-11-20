@@ -10,11 +10,10 @@ lib.create_autocmd({ "BufReadPost", "BufNewFile" }, augroup, { once = true }, fu
     local navic = require "nvim-navic"
 
     navic.setup {
-        icons = vim.iter(lib.icons.kind)
-            :map(function(icon)
-                return icon .. " "
-            end)
-            :totable(),
+        icons = vim.iter(lib.icons.kind):fold({}, function(acc, kind, icon)
+            acc[kind] = icon .. " "
+            return acc
+        end),
         lsp = {
             auto_attach = true,
         },
