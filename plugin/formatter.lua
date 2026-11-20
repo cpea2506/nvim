@@ -33,7 +33,9 @@ lib.create_autocmd({ "BufReadPost", "BufNewFile" }, augroup, { once = true }, fu
                 return
             end
 
-            for _, hunk in ipairs(hunks) do
+            for i = #hunks, 1, -1 do
+                local hunk = hunks[i]
+
                 if hunk and hunk.type ~= "delete" then
                     ---@type integer
                     local start = hunk.added.start
