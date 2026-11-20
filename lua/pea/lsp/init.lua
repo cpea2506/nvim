@@ -47,6 +47,10 @@ lib.create_autocmds {
         function(args)
             local bufnr = args.buf
 
+            if #vim.lsp.get_clients { bufnr = bufnr } > 1 then
+                return
+            end
+
             vim.api.nvim_clear_autocmds {
                 group = augroup,
                 buf = bufnr,
