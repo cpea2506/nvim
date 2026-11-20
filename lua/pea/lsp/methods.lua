@@ -1,7 +1,5 @@
 ---@alias lsp.Method fun(client: vim.lsp.Client, buf: integer)
 
-local augroup = vim.api.nvim_create_augroup("pea.lsp", { clear = false })
-
 ---@param what vim.fn.setqflist.what
 local function on_list(what)
     if not what.items then
@@ -156,6 +154,8 @@ return {
             return
         end
 
+        local augroup = vim.api.nvim_create_augroup(("pea.lsp.%d"):format(client.id), { clear = false })
+
         lib.create_autocmds {
             {
                 { "CursorHold", "CursorHoldI" },
@@ -185,6 +185,7 @@ return {
         end, { buf = buf, desc = "Code Action" })
 
         local ns = vim.api.nvim_create_namespace(("pea.lsp.code_action.%d"):format(client.id))
+        local augroup = vim.api.nvim_create_augroup(("pea.lsp.%d"):format(client.id), { clear = false })
 
         lib.create_autocmd("CursorHold", augroup, { buf = buf }, function()
             local current_line = vim.api.nvim_win_get_cursor(0)[1] - 1
