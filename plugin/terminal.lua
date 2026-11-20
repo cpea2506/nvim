@@ -30,7 +30,7 @@ local function open_ai(start_new_session)
         return
     end
 
-    start_new_session = start_new_session or true
+    start_new_session = start_new_session ~= false
 
     local terminal = require("toggleterm.terminal").Terminal
     local cmd = vim.env.AI_EDITOR
