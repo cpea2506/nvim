@@ -87,7 +87,7 @@ return {
         end, { buf = buf, desc = "References", nowait = true })
     end,
     rename = function(client, buf)
-        if not client:supports_method "textDocument/rename" then
+        if not client:supports_method("textDocument/rename", buf) then
             return
         end
 
